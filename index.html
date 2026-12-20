@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Young Quaker Men Face War and Conscription</title>
+<meta name="claude:search" content="A reading app for first-person stories of Quaker conscientious objectors, from the Civil War to the Vietnam War, with Friends' declarations on the draft. Readers choose a war, search all the text, and read each story with large print, scanned letters and Previous and Next buttons. It looks like a quiet library reader in light steel blue.">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f6f9fc,#182028);--panel:light-dark(#ffffff,#212b36);--ink:light-dark(#33475c,#e9eef4);
+--muted:light-dark(#72869c,#9fb0c2);--line:light-dark(#d8e3ee,#334252);--accent:light-dark(#6f93bf,#8fb2db);
+--dark:light-dark(#4a6fa5,#8fb2db);--band:light-dark(#4a6fa5,#2a3a4c);--mark:light-dark(#fff1a8,#5b5320);--fs:19px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;overflow-x:clip}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+header{background:var(--band);color:#fff;padding:28px 16px 24px}
+header .in,main{max-width:1100px;margin:0 auto}
+header h1{margin:0;font-size:clamp(28px,5vw,44px);line-height:1.1;font-weight:700}
+header p{margin:8px 0 0;font-size:18px;opacity:.9}
+header a{color:#fff}
+main{padding:20px 16px 60px}
+.bar{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}
+.era{border:2px solid var(--line);background:var(--panel);border-radius:12px;padding:12px 18px;font-size:18px;min-height:52px}
+.era[aria-pressed=true]{background:var(--dark);border-color:var(--dark);color:#fff}
+.era span{opacity:.75;margin-left:6px}
+.search{display:flex;gap:10px;margin-bottom:20px}
+.search input{flex:1;font-size:19px;padding:12px 16px;border:2px solid var(--line);border-radius:12px;background:var(--panel);min-height:52px}
+.btn{color:var(--ink);text-decoration:none;display:inline-flex;align-items:center;border:2px solid var(--line);background:var(--panel);border-radius:12px;padding:10px 18px;font-size:18px;min-height:52px}
+.btn:hover,.era:hover,.card:hover{border-color:var(--accent)}
+.note{color:var(--muted);margin:0 0 14px;font-size:17px}
+h2.group{font-size:24px;margin:28px 0 12px;color:var(--dark)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:14px}
+.card{display:block;text-align:left;width:100%;border:2px solid var(--line);background:var(--panel);border-radius:14px;padding:16px 18px;text-decoration:none;color:inherit}
+.card h3{margin:0;font-size:22px;color:var(--ink)}
+.card .meta{color:var(--muted);font-size:16px;margin:2px 0 8px}
+.card p{margin:0;font-size:17px}
+.card .snip{margin-top:10px;font-size:16px;color:var(--muted);border-top:1px solid var(--line);padding-top:8px}
+mark{background:var(--mark);color:inherit;border-radius:3px;padding:0 2px}
+.nav{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;margin-bottom:18px}
+.nav .grp{display:flex;gap:10px;flex-wrap:wrap}
+article{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:clamp(18px,4vw,44px);max-width:860px;margin:0 auto}
+article .era-tag{color:var(--dark);font-weight:600;font-size:17px}
+article h2{font-size:clamp(30px,5vw,42px);line-height:1.1;margin:6px 0 4px}
+article .sub{font-size:21px;font-style:italic;margin:0 0 6px}
+article .meta{color:var(--muted);margin:0 0 22px;font-size:16px}
+article .body{font-size:var(--fs);line-height:1.7;max-width:68ch}
+article .body p{margin:0 0 1em}
+article .body h3{font-size:1.2em;color:var(--dark);margin:1.6em 0 .6em}
+article .names{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:4px 20px;margin:0 0 1em;padding:0;list-style:none}
+figure{margin:1.2em 0 1.6em}
+figure button{border:1px solid var(--line);padding:0;background:#fff;border-radius:8px;overflow:hidden;display:block;max-width:100%}
+figure img{display:block;max-width:100%;height:auto}
+figcaption{font-size:16px;color:var(--muted);margin-top:6px}
+.bottom{max-width:860px;margin:20px auto 0}
+.empty{padding:30px;text-align:center;color:var(--muted);font-size:19px}
+#zoom{position:fixed;inset:0;background:rgba(10,16,24,.88);display:none;align-items:flex-start;justify-content:center;overflow:auto;padding:60px 12px 20px;z-index:10}
+#zoom.on{display:flex}
+#zoom img{max-width:min(1000px,100%);height:auto;background:#fff}
+#zoom .btn{position:fixed;top:10px;right:12px;background:#fff;color:#33475c}
+footer{color:var(--muted);text-align:center;font-size:15px;padding:0 16px 30px}
+@media print{header,.nav,.bottom,footer,.size{display:none!important}article{border:0;padding:0}body{background:#fff;color:#000}}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style>
+</head>
+<body>
+<header><div class="in">
+<h1>Young Quaker Men Face War and Conscription</h1>
+<p>Stories of conscientious objectors, from the Civil War to the Vietnam War. Collected by Don Laughlin.</p>
+</div></header>
+<main id="app"><p class="empty">Loading the stories…</p></main>
+<footer>Text from the collection “Young Quaker Men Face War and Conscription”. The words of each writer are kept as written.</footer>
+<div id="zoom" role="dialog" aria-modal="true" aria-label="Large image"><button class="btn" id="zclose">Close ✕</button><img id="zimg" alt=""></div>
+
+<script>
+{
+const ERAS=["Documents","Civil War","World War I","World War II and the Peacetime Draft","Vietnam War"];
+const app=document.getElementById('app');
+let S=[],era=null,q='';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rx=()=>q.trim()?new RegExp(q.trim().replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'gi'):null;
+const hl=t=>{const r=rx();return r?esc(t).replace(new RegExp(esc(q.trim()).replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'gi'),m=>'<mark>'+m+'</mark>'):esc(t)};
+const text=s=>[s.title,s.sub||'',s.desc,...s.blocks.map(b=>b.p||b.h||(b.names||[]).join(' '))].join('\n');
+try{const v=localStorage.getItem('yq-fs');if(v)document.documentElement.style.setProperty('--fs',v+'px')}catch(e){}
+try{era=localStorage.getItem('yq-era')||null}catch(e){}
+
+function snippet(s){
+  const r=rx();if(!r)return '';
+  for(const b of s.blocks){const t=b.p||b.h;if(!t)continue;r.lastIndex=0;const m=r.exec(t);
+    if(m){const a=Math.max(0,m.index-70),z=Math.min(t.length,m.index+m[0].length+90);
+      return (a?'…':'')+hl(t.slice(a,z))+(z<t.length?'…':'')}}
+  return '';
+}
+function count(s){const r=rx();if(!r)return 0;return (text(s).match(r)||[]).length}
+
+function home(){
+  const r=rx();
+  const list=S.filter(s=>(!era||s.era===era)&&(!r||count(s)>0));
+  const n=e=>S.filter(s=>s.era===e).length;
+  let h='<div class="bar" role="group" aria-label="Choose a war">'+
+    `<button class="era" data-era="" aria-pressed="${!era}">All<span>${S.length}</span></button>`+
+    ERAS.map(e=>`<button class="era" data-era="${esc(e)}" aria-pressed="${era===e}">${esc(e)}<span>${n(e)}</span></button>`).join('')+'</div>'+
+    `<form class="search" id="sf"><input id="q" type="search" placeholder="Search all stories (for example: prison, Scattergood, 1948)" value="${esc(q)}" aria-label="Search all stories">`+
+    (q?'<button type="button" class="btn" id="clr">Clear</button>':'')+'</form>';
+  if(r)h+=`<p class="note">${list.length} ${list.length===1?'story has':'stories have'} the words “${esc(q.trim())}”.</p>`;
+  if(!list.length)h+='<p class="empty">No story has these words. Try a different word.</p>';
+  for(const e of ERAS){
+    const g=list.filter(s=>s.era===e);if(!g.length)continue;
+    h+=`<h2 class="group">${esc(e)}</h2><div class="grid">`+g.map(s=>{
+      const c=count(s);
+      return `<a class="card" href="#${s.id}"><h3>${esc(s.title)}</h3>`+
+      `<div class="meta">${[s.year,s.sub,s.words?Math.max(1,Math.round(s.words/200))+' min read':'Scanned page'].filter(Boolean).map(esc).join(' · ')}</div>`+
+      `<p>${esc(s.desc)}</p>`+(c?`<div class="snip">${c} ${c===1?'match':'matches'}: ${snippet(s)}</div>`:'')+'</a>'}).join('')+'</div>';
+  }
+  app.innerHTML=h;
+  app.querySelectorAll('.era').forEach(b=>b.addEventListener('click',()=>{era=b.dataset.era||null;try{localStorage.setItem('yq-era',era||'')}catch(e){};home()}));
+  const qi=document.getElementById('q');
+  qi.addEventListener('input',()=>{q=qi.value;const p=qi.selectionStart;home();const n=document.getElementById('q');n.focus();n.setSelectionRange(p,p)});
+  document.getElementById('sf').addEventListener('submit',e=>e.preventDefault());
+  const c=document.getElementById('clr');if(c)c.addEventListener('click',()=>{q='';home();document.getElementById('q').focus()});
+}
+
+function reader(s){
+  const i=S.indexOf(s),prev=S[i-1],next=S[i+1];
+  const nav=`<div class="nav"><div class="grp"><a class="btn" href="#stories">← All stories</a></div>`+
+    `<div class="grp size" role="group" aria-label="Text size"><button class="btn" data-fs="-2" aria-label="Smaller text">A−</button><button class="btn" data-fs="2" aria-label="Larger text">A+</button></div>`+
+    `<div class="grp">${prev?`<a class="btn" href="#${prev.id}">‹ Previous</a>`:''}${next?`<a class="btn" href="#${next.id}">Next ›</a>`:''}</div></div>`;
+  let b='';
+  for(const x of s.blocks){
+    if(x.h)b+=`<h3>${hl(x.h)}</h3>`;
+    else if(x.p)b+=`<p>${hl(x.p)}</p>`;
+    else if(x.names)b+='<ul class="names">'+x.names.map(n=>`<li>${hl(n)}</li>`).join('')+'</ul>';
+    else if(x.img!=null){const im=s.images[x.img];b+=`<figure><button data-src="${esc(im.src)}" aria-label="Show larger: ${esc(im.cap)}"><img src="${esc(im.src)}" alt="${esc(im.cap)}" loading="lazy"></button><figcaption>${esc(im.cap)}. Select the image to make it larger.</figcaption></figure>`}
+  }
+  const tail=`<div class="bottom nav"><div class="grp">${prev?`<a class="btn" href="#${prev.id}">‹ ${esc(prev.title)}</a>`:''}</div><div class="grp">${next?`<a class="btn" href="#${next.id}">${esc(next.title)} ›</a>`:''}</div></div>`;
+  app.innerHTML=nav+(q.trim()&&count(s)?`<p class="note" style="max-width:860px;margin:0 auto 12px">Search words “${esc(q.trim())}” are marked in yellow. <button class="btn" id="unmark" style="min-height:44px;padding:6px 14px">Remove marks</button></p>`:'')+
+    `<article><div class="era-tag">${esc(s.era)}${s.year?' · '+esc(s.year):''}</div><h2>${esc(s.title)}</h2>`+
+    (s.sub?`<p class="sub">${esc(s.sub)}</p>`:'')+`<p class="meta">${esc(s.desc)} Page ${s.page} of the collection.</p><div class="body">${b}</div></article>`+tail;
+  app.querySelectorAll('[data-fs]').forEach(x=>x.addEventListener('click',()=>{
+    const cur=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--fs'))||19;
+    const v=Math.min(30,Math.max(15,cur+ +x.dataset.fs));document.documentElement.style.setProperty('--fs',v+'px');try{localStorage.setItem('yq-fs',v)}catch(e){}}));
+  app.querySelectorAll('figure button').forEach(x=>x.addEventListener('click',()=>{zimg.src=x.dataset.src;zimg.alt=x.querySelector('img').alt;zoom.classList.add('on');zclose.focus()}));
+  const u=document.getElementById('unmark');if(u)u.addEventListener('click',()=>{q='';reader(s)});
+  const m=app.querySelector('mark');if(m)m.scrollIntoView({block:'center'});else window.scrollTo(0,0);
+}
+
+const zoom=document.getElementById('zoom'),zimg=document.getElementById('zimg'),zclose=document.getElementById('zclose');
+const shut=()=>zoom.classList.remove('on');
+zclose.addEventListener('click',shut);
+zoom.addEventListener('click',e=>{if(e.target===zoom)shut()});
+
+function route(){
+  const id=location.hash.slice(1),s=S.find(x=>x.id===id);
+  if(s)reader(s);else{home();}
+}
+addEventListener('hashchange',()=>{shut();route();if(!S.find(x=>x.id===location.hash.slice(1)))window.scrollTo(0,0)});
+addEventListener('keydown',e=>{
+  if(e.key==='Escape')return shut();
+  if(e.target.matches('input')||zoom.classList.contains('on'))return;
+  const i=S.findIndex(x=>x.id===location.hash.slice(1));if(i<0)return;
+  if(e.key==='ArrowRight'&&S[i+1])location.hash=S[i+1].id;
+  if(e.key==='ArrowLeft'&&S[i-1])location.hash=S[i-1].id;
+});
+addEventListener('claude:export',e=>e.detail.setRows('#app',S.map(s=>({Title:s.title,War:s.era,Years:s.year,About:s.desc,Text:s.blocks.map(b=>b.p||b.h||(b.names||[]).join(', ')).filter(Boolean).join('\n\n')}))));
+
+fetch('stories.json').then(r=>r.json()).then(d=>{S=d;route()}).catch(()=>{app.innerHTML='<p class="empty">The stories did not load. Reload the page.</p>'});
+}
+</script>
+</body>
+</html>
